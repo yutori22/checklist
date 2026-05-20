@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学級現状チェックリスト</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0;}body{background:linear-gradient(135deg,#F0F4FF,#FFF7F0);font-family:'Hiragino Sans','Noto Sans JP',sans-serif;min-height:100vh;padding-bottom:40px;}button{font-family:inherit;}</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const sections=[{id:"relations",icon:"👥",title:"学級の雰囲気・人間関係",color:"#3B82F6",light:"#EFF6FF",items:["毎朝、笑顔で登校できている子が多い","担任への「はい」という返事がきちんとできている","休み時間に孤立している子がいない","困っている子に自然に声をかける場面が見られる","いじめ・仲間はずれのサインが見当たらない","男女問わず自然に交流できている","教師が話し始めると全体が静かになる","グループ活動で誰かが取り残されていない","子ども同士のトラブルが減ってきた","学級全体に安心できる雰囲気がある"]},{id:"habits",icon:"📋",title:"提出物・生活習慣",color:"#10B981",light:"#ECFDF5",items:["宿題の提出率が安定して8割以上ある","提出物を期日内に出せない子を把握している","忘れ物が多い子に個別に声をかけている","連絡帳・お知らせの持ち帰りが定着している","給食当番・掃除当番がルール通りに動いている","ロッカー・引き出しの整理整頓ができている","朝の支度がチャイムまでに終わっている","トイレ・廊下でのマナーが守られている","係・当番の仕事に責任感をもって取り組んでいる","起立・礼など基本的な所作が定着している"]},{id:"learning",icon:"📚",title:"学習・授業の様子",color:"#8B5CF6",light:"#F5F3FF",items:["チャイムと同時に授業が始められている","教科書・ノートを指示なく自分で準備できる","授業中に無断で立ち歩く子がいない","発言・挙手をする子が増えてきた","ノート・ワークシートへの記入が定着している","授業の「型」が子どもに浸透してきた","理解が遅れている子を早期に把握できている","特別な支援が必要な子への手立てができている","グループ学習で全員が参加できている","授業終わりに振り返りができている"]},{id:"rules",icon:"🏫",title:"学級ルール・環境",color:"#F59E0B",light:"#FFFBEB",items:["学級のルールが子どもに浸透してきた","教室環境が整理され学習しやすい状態にある","掲示物が見やすく子どもの作品が飾られている","物の紛失・貸し借りトラブルが起きていない","学級目標が子どもの意識に根付いている","係活動が担任の指示なく自分たちで動いている","学年・学校のルールと学級のルールが一致している","学習用具の保管・管理ができている","教室の空白時間（すきま時間）が少ない","子どもが安心して過ごせる居場所になっている"]},{id:"parents",icon:"💬",title:"保護者・連携",color:"#EF4444",light:"#FEF2F2",items:["連絡帳でのやり取りがスムーズにできている","気になる家庭環境・状況を把握できている","欠席・遅刻の連絡対応が適切にできている","保護者からの相談に丁寧に対応できている","学校からの配布物が漏れなく家庭に届いている","気になる子について学年・管理職に相談できている","養護教諭・SC等の専門家との連携が取れている","保護者に学級の様子を定期的に発信している","問題が起きる前に先手の指導ができている","自分自身の心身の状態を保てている"]}];
+const total=50;
+function getScore(pct){if(pct>=80)return{label:"◎ 順調です！この調子で！",color:"#10B981"};if(pct>=60)return{label:"○ もう少し！重点課題を確認しよう",color:"#F59E0B"};if(pct>=40)return{label:"△ 気になる項目を優先的に取り組もう",color:"#EF4444"};return{label:"▲ 早めに対策が必要です",color:"#DC2626"};}
+function App(){
+const [checked,setChecked]=React.useState({});
+const [open,setOpen]=React.useState({relations:true});
+const toggle=(sid,idx)=>{const k=`${sid}-${idx}`;setChecked(p=>({...p,[k]:!p[k]}));};
+const toggleSec=(id)=>setOpen(p=>({...p,[id]:!p[id]}));
+const count=Object.values(checked).filter(Boolean).length;
+const pct=Math.round(count/total*100);
+const score=getScore(pct);
+const secCount=(sec)=>sec.items.filter((_,i)=>checked[`${sec.id}-${i}`]).length;
+return(<div style={{minHeight:"100vh",background:"linear-gradient(135deg,#F0F4FF,#FFF7F0)",paddingBottom:40}}>
+<div style={{background:"linear-gradient(135deg,#1E3A5F,#2563EB)",padding:"28px 20px 24px",textAlign:"center",boxShadow:"0 4px 20px rgba(37,99,235,0.3)"}}>
+<div style={{fontSize:13,color:"#93C5FD",marginBottom:6,letterSpacing:2}}>TEACHER'S CHECK</div>
+<div style={{fontSize:20,fontWeight:"bold",color:"#fff",lineHeight:1.4}}>学級開きから1ヶ月！</div>
+<div style={{fontSize:14,color:"#BFDBFE",marginTop:4}}>学級の現状チェックリスト</div>
+</div>
+<div style={{margin:"16px 16px 0",background:"#fff",borderRadius:16,padding:"16px 20px",boxShadow:"0 2px 12px rgba(0,0,0,0.08)"}}>
+<div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+<span style={{fontSize:13,color:"#64748B"}}>達成率</span>
+<span style={{fontSize:22,fontWeight:"bold",color:score.color}}>{count}<span style={{fontSize:13,color:"#94A3B8"}}> / {total}項目</span></span>
+</div>
+<div style={{height:10,background:"#F1F5F9",borderRadius:99,overflow:"hidden"}}>
+<div style={{height:"100%",width:`${pct}%`,background:score.color,borderRadius:99,transition:"width 0.4s ease"}}/>
+</div>
+<div style={{marginTop:10,fontSize:13,color:score.color,fontWeight:"bold"}}>{score.label}</div>
+</div>
+<div style={{padding:"12px 16px 0"}}>
+{sections.map(sec=>{const cnt=secCount(sec);const isOpen=open[sec.id];return(<div key={sec.id} style={{background:"#fff",borderRadius:16,marginBottom:12,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.06)",border:`1px solid ${sec.color}22`}}>
+<button onClick={()=>toggleSec(sec.id)} style={{width:"100%",background:isOpen?sec.color:"#fff",border:"none",padding:"14px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",cursor:"pointer"}}>
+<div style={{display:"flex",alignItems:"center",gap:10}}><span style={{fontSize:20}}>{sec.icon}</span><span style={{fontSize:14,fontWeight:"bold",color:isOpen?"#fff":"#1E293B"}}>{sec.title}</span></div>
+<div style={{display:"flex",alignItems:"center",gap:8}}><span style={{fontSize:12,fontWeight:"bold",color:isOpen?"#fff":sec.color,background:isOpen?"rgba(255,255,255,0.25)":sec.light,borderRadius:99,padding:"2px 10px"}}>{cnt}/{sec.items.length}</span><span style={{fontSize:16,color:isOpen?"#fff":"#94A3B8",transform:isOpen?"rotate(180deg)":"rotate(0deg)",transition:"transform 0.2s",display:"inline-block"}}>▼</span></div>
+</button>
+{isOpen&&<div style={{padding:"8px 0 4px"}}>{sec.items.map((item,idx)=>{const k=`${sec.id}-${idx}`;const done=!!checked[k];return(<button key={idx} onClick={()=>toggle(sec.id,idx)} style={{width:"100%",background:done?sec.light:"transparent",border:"none",borderBottom:idx<sec.items.length-1?"1px solid #F1F5F9":"none",padding:"12px 16px",display:"flex",alignItems:"center",gap:12,cursor:"pointer",textAlign:"left"}}>
+<div style={{width:22,height:22,borderRadius:6,flexShrink:0,border:done?"none":`2px solid #CBD5E1`,background:done?sec.color:"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>
+{done&&<span style={{color:"#fff",fontSize:13,fontWeight:"bold"}}>✓</span>}
+</div>
+<span style={{fontSize:13,color:done?sec.color:"#374151",fontWeight:done?"bold":"normal",lineHeight:1.5}}>{item}</span>
+</button>);})}</div>}
+</div>);})}
+</div>
+{count>0&&<div style={{margin:"4px 16px 0",background:"#fff",borderRadius:16,padding:"16px 20px",boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
+<div style={{fontSize:13,fontWeight:"bold",color:"#1E293B",marginBottom:10}}>📊 カテゴリ別の結果</div>
+{sections.map(sec=>{const p=Math.round(secCount(sec)/sec.items.length*100);return(<div key={sec.id} style={{marginBottom:8}}>
+<div style={{display:"flex",justifyContent:"space-between",marginBottom:3}}><span style={{fontSize:12,color:"#64748B"}}>{sec.icon} {sec.title}</span><span style={{fontSize:12,fontWeight:"bold",color:sec.color}}>{p}%</span></div>
+<div style={{height:6,background:"#F1F5F9",borderRadius:99,overflow:"hidden"}}><div style={{height:"100%",width:`${p}%`,background:sec.color,borderRadius:99,transition:"width 0.4s ease"}}/></div>
+</div>);})}
+</div>}
+</div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
